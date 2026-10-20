@@ -52,6 +52,8 @@ test('legacy compatibility repeats only the old order and retains its shuffle da
 test('migration preserves legacy days, excludes every already asked station', () => {
   const first = real.revisions[0], migration = real.revisions[1];
   const elapsed = toDayNumber(migration.effective) - toDayNumber(first.effective);
+  const publishedOrder = require('./legacy-order.json');
+  assert.deepEqual(first.order, publishedOrder.slice(0, elapsed));
   for (let i = 1; i < elapsed; i++) assert.equal(resolveScheduleState(real, toDateString(toDayNumber(first.effective)+i)).solution, first.order[i]);
   assert.equal(toDayNumber(first.effective) - EPOCH_DAY, 1378);
   assert.equal(new Set([...migration.seen, ...orderOf(migration)]).size, Object.keys(first.active).length);
@@ -141,7 +143,7 @@ test('real migration into 30 full cycles: no boundary repeat or missing entries'
 
 test('page-load snapshot stays fixed after midnight; explicit new dates advance', () => {
   const NativeDate=Date;
-  let clock=new NativeDate(2026,8,30,23,59,59);
+  let clock=new NativeDate(2026,9,20,23,59,59);
   global.Date=class extends NativeDate {
     constructor(...args) { super(...(args.length ? args : [clock.getTime()])); }
     static now() { return clock.getTime(); }
@@ -149,13 +151,13 @@ test('page-load snapshot stays fixed after midnight; explicit new dates advance'
   try {
     const words=require('../src/lib/words.ts');
     const old=words.getWordOfTheDay();
-    clock=new NativeDate(2026,9,1,0,1);
+    clock=new NativeDate(2026,9,21,0,1);
     assert.deepEqual(words.getWordOfTheDay(),old);
     const { createPuzzleSnapshot } = require('../src/lib/puzzleSnapshot.ts');
     const next=createPuzzleSnapshot(real, clock);
     assert.strictEqual(words.getWordOfTheDay(), old);
     assert.equal(old.referenceDate, '2026-04-02');
-    assert.equal(next.referenceDate, '2026-09-22');
+    assert.equal(next.referenceDate, '2026-10-20');
     assert.strictEqual(next.active, real.revisions[1].active);
     assert.equal(next.puzzleNumber,old.puzzleNumber+1);
     assert.equal(next.solution_yesterday,old.solution);
@@ -257,8 +259,8 @@ test('reference date changes with active station data on the effective date', ()
   assert.ok(before.active.A);assert.equal(before.active.X,undefined);
   assert.equal(after.referenceDate,'2026-01-02');
   assert.equal(after.active.A,undefined);assert.ok(after.active.X);
-  assert.equal(resolveScheduleState(real,'2026-09-30').referenceDate,'2026-04-02');
-  assert.equal(resolveScheduleState(real,'2026-10-01').referenceDate,'2026-09-22');
+  assert.equal(resolveScheduleState(real,'2026-10-20').referenceDate,'2026-04-02');
+  assert.equal(resolveScheduleState(real,'2026-10-21').referenceDate,'2026-10-20');
 });
 
 test('published recipes contain no literal post-migration order', () => {
