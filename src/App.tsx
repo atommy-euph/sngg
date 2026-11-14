@@ -129,15 +129,16 @@ function App() {
           handleHowToPlayModal={() => setIsHowToPlayModalOpen(true)}
         />
         <VStack justifyContent="center" space={1} flexGrow={1}>
-          <Spacer />
+          <Spacer flex={0} h="8px" />
           <Grid guesses={guesses} currentGuess={currentGuess} />
+	  <Box h="12px" flexShrink={0} />
           <KeyBoard
             guesses={guesses}
             onChar={onChar}
             onDelete={onDelete}
             onEnter={onEnter}
           />
-          <Spacer />
+          <Spacer minH="64px" flexShrink={0} />
         </VStack>
       </VStack>
 
