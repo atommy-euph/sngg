@@ -11,6 +11,6 @@ export function createPuzzleSnapshot(schedule: Schedule, now: Date) {
     ...current,
     solution_yesterday: resolveDay(schedule, toDateString(dayNumber - 1)).solution,
     puzzleNumber: dayNumber - EPOCH_DAY,
-    tomorrow: next.getTime() - now.getTime(),
+    nextPuzzleAt: next.getTime(),
   };
 }
