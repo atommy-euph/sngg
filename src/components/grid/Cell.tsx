@@ -39,7 +39,7 @@ export const Cell = React.memo(function Cell({
   const { bgColor, borderColor } = status
     ? getColors(status, colorMode)
     : {
-        bgColor: "None",
+        bgColor: undefined,
         borderColor: value
           ? colorMode === "light"
             ? lightInputBorderColor
