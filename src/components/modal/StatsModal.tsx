@@ -21,7 +21,7 @@ import { CountDown } from "../stats/CountDown";
 
 import { GameStats } from "../../lib/localStorage";
 import {
-  tomorrow,
+  nextPuzzleAt,
   solution,
   solution_yesterday,
   puzzleNumber,
@@ -252,7 +252,7 @@ export const StatsModal = React.memo(function StatsModal({
                 <HStack justifyContent="space-around">
                   <VStack alignItems="center">
                     <Text fontSize={12}>NEXT STATION</Text>
-                    <CountDown ms={tomorrow} />
+                    {isOpen && <CountDown deadline={nextPuzzleAt} />}
                   </VStack>
                   <Button
                     onFocus={onPressShare}
